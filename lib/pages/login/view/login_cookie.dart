@@ -60,13 +60,12 @@ class LoginCookie extends GetView<LoginController> {
                         // prefix: Text(''),
                         placeholder: 'ibp_pass_hash',
                       ),
-                      // CupertinoTextFormFieldRow(
-                      //   controller: controller.igneousController,
-                      //   style: kTextStyle,
-                      //   placeholderStyle: _placeholderStyle,
-                      //   // prefix: Text(''),
-                      //   placeholder: 'igneous',
-                      // ),
+                      CupertinoTextFormFieldRow(
+                        controller: controller.igneousController,
+                        style: kTextStyle,
+                        placeholderStyle: placeholderStyle,
+                        placeholder: 'igneous (ExHentai)',
+                      ),
                     ],
                   ),
                   SizedBox(

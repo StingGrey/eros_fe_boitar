@@ -446,5 +446,11 @@
   "page_view_type": "頁面檢視類型",
   "slide_out_page": "拖動返回",
   "high_resolution_images_limited": "高解析度圖片限制",
-  "refresh_igneous": "重新整理Igneous"
+  "refresh_igneous": "重新整理Igneous",
+  "web_verify_ex": "網頁驗證裡站",
+  "web_verify_ex_summary": "裡站白屏時，透過網頁重新取得 igneous",
+  "web_verify_ex_tip": "如出現 Cloudflare 驗證請先完成，裡站載入成功後會自動返回",
+  "web_verify_ex_success": "已更新裡站 igneous",
+  "ex_igneous_mystery": "igneous=mystery，此帳號暫時沒有裡站權限",
+  "set_igneous": "設定 igneous"
 }

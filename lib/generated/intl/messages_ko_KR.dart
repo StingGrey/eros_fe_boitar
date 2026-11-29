@@ -153,6 +153,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_date_or_offset_or_gid": MessageLookupByLibrary.simpleMessage(
       "Enter date or offset or gid",
     ),
+    "ex_igneous_mystery": MessageLookupByLibrary.simpleMessage(
+      "igneous=mystery: 이 계정은 현재 ExHentai 접근 권한이 없습니다",
+    ),
     "expand": MessageLookupByLibrary.simpleMessage("펼치기"),
     "experimental_feature": MessageLookupByLibrary.simpleMessage(
       "Experimental feature",
@@ -400,6 +403,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "security_blurredInRecentTasks": MessageLookupByLibrary.simpleMessage(
       "최근 앱에서 블러 처리",
     ),
+    "set_igneous": MessageLookupByLibrary.simpleMessage("igneous 설정"),
     "setting_on_website": MessageLookupByLibrary.simpleMessage("사이트에서 설정하기"),
     "share": MessageLookupByLibrary.simpleMessage("공유"),
     "share_image": MessageLookupByLibrary.simpleMessage("이미지 공유"),
@@ -716,6 +720,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "vote_down_successfully": MessageLookupByLibrary.simpleMessage("비추천 성공"),
     "vote_successfully": MessageLookupByLibrary.simpleMessage("추천 성공"),
     "vote_up_successfully": MessageLookupByLibrary.simpleMessage("추천 성공"),
+    "web_verify_ex": MessageLookupByLibrary.simpleMessage("웹에서 ExHentai 인증"),
+    "web_verify_ex_success": MessageLookupByLibrary.simpleMessage(
+      "ExHentai igneous를 업데이트했습니다",
+    ),
+    "web_verify_ex_summary": MessageLookupByLibrary.simpleMessage(
+      "ExHentai가 빈 화면일 때 웹에서 igneous를 다시 가져옵니다",
+    ),
+    "web_verify_ex_tip": MessageLookupByLibrary.simpleMessage(
+      "Cloudflare 확인이 나타나면 완료해 주세요. ExHentai가 로드되면 자동으로 돌아갑니다",
+    ),
     "webdav_Account": MessageLookupByLibrary.simpleMessage("WebDAV Account"),
     "webdav_max_connections": MessageLookupByLibrary.simpleMessage(
       "WebDAV Max Connections",

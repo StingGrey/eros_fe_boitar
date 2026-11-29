@@ -12,6 +12,20 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:get/get.dart';
 import 'package:webview_cookie_manager_plus/webview_cookie_manager_plus.dart';
 
+/// 规范化用户输入的 igneous，支持直接粘贴 `igneous=xxx`；无效时返回 null
+String? normalizeIgneous(String input) {
+  String value = input.trim();
+  final match = RegExp(r'igneous\s*[=:]\s*([^\s;&,]+)').firstMatch(value);
+  if (match != null) {
+    value = match.group(1)!;
+  }
+  value = value.replaceAll(RegExp(r'[\s;]'), '');
+  if (value.isEmpty || value == 'mystery') {
+    return null;
+  }
+  return value;
+}
+
 class UserController extends ProfileController {
   bool get isLogin =>
       (user.value.memberId?.isNotEmpty ?? false) &&
@@ -75,6 +89,17 @@ class UserController extends ProfileController {
         );
       },
     );
+  }
+
+  /// 手动设置 igneous，返回是否有效
+  bool setIgneous(String input) {
+    final igneous = normalizeIgneous(input);
+    if (igneous == null) {
+      return false;
+    }
+    user(user.value.copyWith(igneous: igneous.oN));
+    update();
+    return true;
   }
 
   Future<void> removeIgneous() async {

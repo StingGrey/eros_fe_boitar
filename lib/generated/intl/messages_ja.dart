@@ -135,6 +135,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_date_or_offset_or_gid": MessageLookupByLibrary.simpleMessage(
       "特定の日付やオフセット/GIDを入力",
     ),
+    "ex_igneous_mystery": MessageLookupByLibrary.simpleMessage(
+      "igneous=mystery：このアカウントは現在 ExHentai にアクセスできません",
+    ),
     "expand": MessageLookupByLibrary.simpleMessage("表示"),
     "experimental_feature": MessageLookupByLibrary.simpleMessage(
       "Experimental feature",
@@ -364,6 +367,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "security_blurredInRecentTasks": MessageLookupByLibrary.simpleMessage(
       "システムタスクに非表示",
     ),
+    "set_igneous": MessageLookupByLibrary.simpleMessage("igneous を設定"),
     "setting_on_website": MessageLookupByLibrary.simpleMessage("ウエブサイトで設定"),
     "share": MessageLookupByLibrary.simpleMessage("共有"),
     "share_image": MessageLookupByLibrary.simpleMessage("共有"),
@@ -622,6 +626,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "vote_down_successfully": MessageLookupByLibrary.simpleMessage("反対しました"),
     "vote_successfully": MessageLookupByLibrary.simpleMessage("評価しました"),
     "vote_up_successfully": MessageLookupByLibrary.simpleMessage("いいね！しました"),
+    "web_verify_ex": MessageLookupByLibrary.simpleMessage("ウェブで ExHentai を認証"),
+    "web_verify_ex_success": MessageLookupByLibrary.simpleMessage(
+      "ExHentai の igneous を更新しました",
+    ),
+    "web_verify_ex_summary": MessageLookupByLibrary.simpleMessage(
+      "ExHentai が真っ白なとき、ウェブで igneous を再取得します",
+    ),
+    "web_verify_ex_tip": MessageLookupByLibrary.simpleMessage(
+      "Cloudflare の確認が表示されたら完了してください。ExHentai が読み込まれると自動で戻ります",
+    ),
     "webdav_Account": MessageLookupByLibrary.simpleMessage("WebDAVアカウント"),
     "webdav_max_connections": MessageLookupByLibrary.simpleMessage(
       "WebDAV Max Connections",

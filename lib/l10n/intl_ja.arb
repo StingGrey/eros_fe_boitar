@@ -446,5 +446,11 @@
   "page_view_type": "Page View Type",
   "slide_out_page": "Slide Out Page",
   "high_resolution_images_limited": "High Resolution Images Limited",
-  "refresh_igneous": "Refresh Igneous"
+  "refresh_igneous": "Refresh Igneous",
+  "web_verify_ex": "ウェブで ExHentai を認証",
+  "web_verify_ex_summary": "ExHentai が真っ白なとき、ウェブで igneous を再取得します",
+  "web_verify_ex_tip": "Cloudflare の確認が表示されたら完了してください。ExHentai が読み込まれると自動で戻ります",
+  "web_verify_ex_success": "ExHentai の igneous を更新しました",
+  "ex_igneous_mystery": "igneous=mystery：このアカウントは現在 ExHentai にアクセスできません",
+  "set_igneous": "igneous を設定"
 }

@@ -446,5 +446,11 @@
   "page_view_type": "Page View Type",
   "slide_out_page": "Slide Out Page",
   "high_resolution_images_limited": "High Resolution Images Limited",
-  "refresh_igneous": "Refresh Igneous"
+  "refresh_igneous": "Refresh Igneous",
+  "web_verify_ex": "웹에서 ExHentai 인증",
+  "web_verify_ex_summary": "ExHentai가 빈 화면일 때 웹에서 igneous를 다시 가져옵니다",
+  "web_verify_ex_tip": "Cloudflare 확인이 나타나면 완료해 주세요. ExHentai가 로드되면 자동으로 돌아갑니다",
+  "web_verify_ex_success": "ExHentai igneous를 업데이트했습니다",
+  "ex_igneous_mystery": "igneous=mystery: 이 계정은 현재 ExHentai 접근 권한이 없습니다",
+  "set_igneous": "igneous 설정"
 }

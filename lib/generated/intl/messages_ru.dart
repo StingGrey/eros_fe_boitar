@@ -175,6 +175,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_date_or_offset_or_gid": MessageLookupByLibrary.simpleMessage(
       "Enter date or offset or gid",
     ),
+    "ex_igneous_mystery": MessageLookupByLibrary.simpleMessage(
+      "igneous=mystery: у этого аккаунта пока нет доступа к ExHentai",
+    ),
     "expand": MessageLookupByLibrary.simpleMessage("Показать"),
     "experimental_feature": MessageLookupByLibrary.simpleMessage(
       "Experimental feature",
@@ -470,6 +473,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "security_blurredInRecentTasks": MessageLookupByLibrary.simpleMessage(
       "Защита экрана приложения",
     ),
+    "set_igneous": MessageLookupByLibrary.simpleMessage("Указать igneous"),
     "setting_on_website": MessageLookupByLibrary.simpleMessage(
       "Настройки на сайте",
     ),
@@ -845,6 +849,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "vote_up_successfully": MessageLookupByLibrary.simpleMessage(
       "Лайк успешно поставлен",
+    ),
+    "web_verify_ex": MessageLookupByLibrary.simpleMessage(
+      "Проверка ExHentai через веб",
+    ),
+    "web_verify_ex_success": MessageLookupByLibrary.simpleMessage(
+      "igneous для ExHentai обновлён",
+    ),
+    "web_verify_ex_summary": MessageLookupByLibrary.simpleMessage(
+      "Получить новый igneous, если ExHentai показывает пустую страницу",
+    ),
+    "web_verify_ex_tip": MessageLookupByLibrary.simpleMessage(
+      "Пройдите проверку Cloudflare, если она появится. Страница закроется сама после загрузки ExHentai",
     ),
     "webdav_Account": MessageLookupByLibrary.simpleMessage("Аккаунт WebDAV"),
     "webdav_max_connections": MessageLookupByLibrary.simpleMessage(

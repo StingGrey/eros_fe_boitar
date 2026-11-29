@@ -125,6 +125,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_date_or_offset_or_gid": MessageLookupByLibrary.simpleMessage(
       "输入具体日期或偏移量 / GID",
     ),
+    "ex_igneous_mystery": MessageLookupByLibrary.simpleMessage(
+      "igneous=mystery，该账号暂时没有里站权限",
+    ),
     "expand": MessageLookupByLibrary.simpleMessage("展开"),
     "experimental_feature": MessageLookupByLibrary.simpleMessage("实验性功能"),
     "export": MessageLookupByLibrary.simpleMessage("导出"),
@@ -330,6 +333,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "security_blurredInRecentTasks": MessageLookupByLibrary.simpleMessage(
       "最近任务中模糊处理",
     ),
+    "set_igneous": MessageLookupByLibrary.simpleMessage("设置 igneous"),
     "setting_on_website": MessageLookupByLibrary.simpleMessage("网页上的设置"),
     "share": MessageLookupByLibrary.simpleMessage("分享"),
     "share_image": MessageLookupByLibrary.simpleMessage("分享图片"),
@@ -576,6 +580,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "vote_down_successfully": MessageLookupByLibrary.simpleMessage("反对成功"),
     "vote_successfully": MessageLookupByLibrary.simpleMessage("投票成功"),
     "vote_up_successfully": MessageLookupByLibrary.simpleMessage("赞成成功"),
+    "web_verify_ex": MessageLookupByLibrary.simpleMessage("网页验证里站"),
+    "web_verify_ex_success": MessageLookupByLibrary.simpleMessage(
+      "已更新里站 igneous",
+    ),
+    "web_verify_ex_summary": MessageLookupByLibrary.simpleMessage(
+      "里站白屏时，通过网页重新获取 igneous",
+    ),
+    "web_verify_ex_tip": MessageLookupByLibrary.simpleMessage(
+      "如出现 Cloudflare 验证请先完成，里站加载成功后会自动返回",
+    ),
     "webdav_Account": MessageLookupByLibrary.simpleMessage("WebDAV账户"),
     "webdav_max_connections": MessageLookupByLibrary.simpleMessage(
       "WebDAV 最大连接数",

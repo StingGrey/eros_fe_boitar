@@ -446,5 +446,11 @@
   "page_view_type": "Page View Type",
   "slide_out_page": "Slide Out Page",
   "high_resolution_images_limited": "High Resolution Images Limited",
-  "refresh_igneous": "Refresh Igneous"
+  "refresh_igneous": "Refresh Igneous",
+  "web_verify_ex": "Verify ExHentai via Web",
+  "web_verify_ex_summary": "Get a new igneous when ExHentai shows a blank page",
+  "web_verify_ex_tip": "Complete the Cloudflare check if asked. This page closes automatically once ExHentai loads.",
+  "web_verify_ex_success": "ExHentai igneous updated",
+  "ex_igneous_mystery": "igneous=mystery: this account has no ExHentai access for now",
+  "set_igneous": "Set igneous"
 }

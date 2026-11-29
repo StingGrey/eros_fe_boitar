@@ -446,5 +446,11 @@
   "page_view_type": "页面视图类型",
   "slide_out_page": "拖动返回",
   "high_resolution_images_limited": "高分辨率图片限制",
-  "refresh_igneous": "刷新Igneous"
+  "refresh_igneous": "刷新Igneous",
+  "web_verify_ex": "网页验证里站",
+  "web_verify_ex_summary": "里站白屏时，通过网页重新获取 igneous",
+  "web_verify_ex_tip": "如出现 Cloudflare 验证请先完成，里站加载成功后会自动返回",
+  "web_verify_ex_success": "已更新里站 igneous",
+  "ex_igneous_mystery": "igneous=mystery，该账号暂时没有里站权限",
+  "set_igneous": "设置 igneous"
 }

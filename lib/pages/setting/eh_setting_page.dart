@@ -112,6 +112,13 @@ class ListViewEhSetting extends StatelessWidget {
             trailing: CupertinoListTileChevron(),
             onTap: showUserCookie,
           ),
+        if (isLogin)
+          EhCupertinoListTile(
+            title: Text(L10n.of(context).web_verify_ex),
+            subtitle: Text(L10n.of(context).web_verify_ex_summary),
+            trailing: const CupertinoListTileChevron(),
+            onTap: loginController.handOnWebExVerify,
+          ),
         EhCupertinoListTile(
           title: Text(L10n.of(context).auto_select_profile),
           trailing: Obx(() {

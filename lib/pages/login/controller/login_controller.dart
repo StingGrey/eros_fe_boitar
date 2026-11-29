@@ -7,6 +7,7 @@ import 'package:eros_fe/index.dart';
 import 'package:eros_fe/network/api.dart';
 import 'package:eros_fe/network/request.dart';
 import 'package:eros_fe/pages/login/view/login_cookie.dart';
+import 'package:eros_fe/pages/login/view/web_ex_verify.dart';
 import 'package:eros_fe/pages/login/view/web_login_in.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
@@ -33,8 +34,8 @@ class LoginController extends GetxController {
   // ibp_pass_hash
   final TextEditingController hashController = TextEditingController();
 
-  // igneous
-  // final TextEditingController igneousController = TextEditingController();
+  // igneous（里站）
+  final TextEditingController igneousController = TextEditingController();
 
   final UserController userController = Get.find();
 
@@ -95,7 +96,7 @@ class LoginController extends GetxController {
 
     final memberId = idController.text.trim();
     final passHash = hashController.text.trim();
-    // final igneous = igneousController.text.trim();
+    final igneous = normalizeIgneous(igneousController.text);
 
     if (memberId.isEmpty || passHash.isEmpty) {
       showToast('ibp_member_id or ibp_pass_hash is empty');
@@ -110,7 +111,7 @@ class LoginController extends GetxController {
     final List<Cookie> cookies = <Cookie>[
       Cookie('ipb_member_id', memberId),
       Cookie('ipb_pass_hash', passHash),
-      // if (igneous.isNotEmpty) Cookie('igneous', igneous),
+      if (igneous != null) Cookie('igneous', igneous),
     ];
 
     // final PersistCookieJar cookieJar = await Api.cookieJar;
@@ -226,12 +227,23 @@ class LoginController extends GetxController {
   Future<void> readCookieFromClipboard() async {
     final kMatchMenberId = RegExp(r'^\d+$');
     final kMatchPassHash = RegExp(r'^[\da-f]{32}$');
-    // final kMatchIgneous = RegExp(r'^[\da-f]+$');
 
     final String clipText =
         (await Clipboard.getData(Clipboard.kTextPlain))?.text ?? '';
     // logger.d('Clipboard:\n' + _clipText);
     if (!clipText.contains('{')) {
+      // 优先按 cookie 名读取，如 设置-E·H-Cookie 里复制的 name=value
+      final namedCookies = _parseNamedCookies(clipText);
+      if (namedCookies.isNotEmpty) {
+        idController.text = namedCookies['ipb_member_id'] ?? idController.text;
+        hashController.text =
+            namedCookies['ipb_pass_hash'] ?? hashController.text;
+        igneousController.text =
+            normalizeIgneous(namedCookies['igneous'] ?? '') ??
+                igneousController.text;
+        return;
+      }
+
       final textArray = clipText.split(RegExp(r'[\s:;&=]'));
       logger.d('textArray:$textArray');
       for (final text in textArray) {
@@ -245,10 +257,6 @@ class LoginController extends GetxController {
           hashController.text = text;
           continue;
         }
-        // if (kMatchIgneous.hasMatch(text)) {
-        //   logger.d('igneous:$text');
-        //   igneousController.text = text;
-        // }
       }
       return;
     }
@@ -265,10 +273,22 @@ class LoginController extends GetxController {
       }
       idController.text = cookieMap['ipb_member_id'] ?? '';
       hashController.text = cookieMap['ipb_pass_hash'] ?? '';
-      // igneousController.text = cookieMap['igneous'] ?? '';
+      igneousController.text =
+          normalizeIgneous(cookieMap['igneous'] ?? '') ?? '';
     } catch (e) {
       logger.e('$e');
     }
+  }
+
+  /// 从文本中按名字提取 E 站 cookie，支持 name=value / name: value
+  Map<String, String> _parseNamedCookies(String text) {
+    final result = <String, String>{};
+    final reg = RegExp(
+        r'(ipb_member_id|ipb_pass_hash|igneous)\s*[=:]\s*([^\s;&,]+)');
+    for (final match in reg.allMatches(text)) {
+      result[match.group(1)!] = match.group(2)!;
+    }
+    return result;
   }
 
   String? _getCookiesValue(List<Cookie> cookies, String name) {
@@ -278,6 +298,37 @@ class LoginController extends GetxController {
   void switchObscure() {
     obscurePasswd = !obscurePasswd;
     update();
+  }
+
+  /// 网页验证里站：用 WebView 走完里站握手，取回新的 igneous
+  Future<void> handOnWebExVerify() async {
+    if (!Platform.isIOS && !Platform.isAndroid) {
+      showToast('Platform not yet supported');
+      return;
+    }
+
+    final result = await Get.toNamed(
+      EHRoutes.webExVerify,
+      preventDuplicates: false,
+    );
+    if (result is! ExVerifyResult) {
+      return;
+    }
+
+    final user = userController.user.value;
+    final hasNewClearance = result.cfClearance?.isNotEmpty ?? false;
+    userController.user(user.copyWith(
+      igneous: result.igneous.oN,
+      // cf_clearance 与获取它时的 UA 绑定，二者一起更新
+      cfClearance: hasNewClearance ? result.cfClearance?.oN : null,
+      cfDuid: hasNewClearance ? result.cfDuid?.oN : null,
+      userAgent: hasNewClearance ? result.userAgent?.oN : null,
+    ));
+    userController.update();
+    logger.d('web ex verify done, cf_clearance updated: $hasNewClearance');
+
+    showToast(L10n.of(Get.context!).web_verify_ex_success);
+    Api.selEhProfile();
   }
 
   Future<void> hanOnCookieLogin() async {

@@ -40,6 +40,7 @@ class EHRoutes {
 
   static const String login = '/login';
   static const String webLogin = '/webLogin';
+  static const String webExVerify = '/webExVerify';
 
   static const String loginWebDAV = '/loginWebDAV';
 

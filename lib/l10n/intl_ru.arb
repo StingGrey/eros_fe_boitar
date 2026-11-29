@@ -446,5 +446,11 @@
   "page_view_type": "Page View Type",
   "slide_out_page": "Slide Out Page",
   "high_resolution_images_limited": "High Resolution Images Limited",
-  "refresh_igneous": "Refresh Igneous"
+  "refresh_igneous": "Refresh Igneous",
+  "web_verify_ex": "Проверка ExHentai через веб",
+  "web_verify_ex_summary": "Получить новый igneous, если ExHentai показывает пустую страницу",
+  "web_verify_ex_tip": "Пройдите проверку Cloudflare, если она появится. Страница закроется сама после загрузки ExHentai",
+  "web_verify_ex_success": "igneous для ExHentai обновлён",
+  "ex_igneous_mystery": "igneous=mystery: у этого аккаунта пока нет доступа к ExHentai",
+  "set_igneous": "Указать igneous"
 }

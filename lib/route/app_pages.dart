@@ -11,6 +11,7 @@ import 'package:eros_fe/pages/image_view/controller/view_controller.dart';
 import 'package:eros_fe/pages/image_view/view/view_page.dart';
 import 'package:eros_fe/pages/login/controller/login_controller.dart';
 import 'package:eros_fe/pages/login/view/login_page.dart';
+import 'package:eros_fe/pages/login/view/web_ex_verify.dart';
 import 'package:eros_fe/pages/login/view/web_login_in.dart';
 import 'package:eros_fe/pages/setting/about_page.dart';
 import 'package:eros_fe/pages/setting/advanced_setting_page.dart';
@@ -141,6 +142,10 @@ class AppPages {
     GetPage(
       name: EHRoutes.webLogin,
       page: () => WebLoginViewIn(),
+    ),
+    GetPage(
+      name: EHRoutes.webExVerify,
+      page: () => const WebExVerifyView(),
     ),
     GetPage(
       name: EHRoutes.galleryComment,

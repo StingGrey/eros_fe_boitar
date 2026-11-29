@@ -969,10 +969,64 @@ Future<void> showUserCookie() async {
             },
           ),
           CupertinoDialogAction(
+            child: Text(L10n.of(context).set_igneous),
+            onPressed: () {
+              Get.back();
+              _showSetIgneousDialog();
+            },
+          ),
+          CupertinoDialogAction(
             child: Text(L10n.of(context).refresh_igneous),
             onPressed: () {
               Get.back();
               userController.removeIgneous();
+            },
+          ),
+        ],
+      );
+    },
+  );
+}
+
+/// 手动填写里站 igneous（可从浏览器 exhentai.org 的 cookie 中复制）
+Future<void> _showSetIgneousDialog() async {
+  final userController = Get.find<UserController>();
+  final TextEditingController textController =
+      TextEditingController(text: userController.user.value.igneous ?? '');
+
+  return showCupertinoDialog<void>(
+    context: Get.context!,
+    barrierDismissible: true,
+    builder: (BuildContext context) {
+      return CupertinoAlertDialog(
+        title: Text(L10n.of(context).set_igneous),
+        content: Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: CupertinoTextField(
+            controller: textController,
+            placeholder: 'igneous',
+            autofocus: true,
+            autocorrect: false,
+            clearButtonMode: OverlayVisibilityMode.editing,
+          ),
+        ),
+        actions: <Widget>[
+          CupertinoDialogAction(
+            child: Text(L10n.of(context).cancel),
+            onPressed: () {
+              Get.back();
+            },
+          ),
+          CupertinoDialogAction(
+            isDefaultAction: true,
+            child: Text(L10n.of(context).ok),
+            onPressed: () {
+              if (userController.setIgneous(textController.text)) {
+                Get.back();
+                showToast(L10n.of(context).web_verify_ex_success);
+              } else {
+                showToast(L10n.of(context).input_error);
+              }
             },
           ),
         ],

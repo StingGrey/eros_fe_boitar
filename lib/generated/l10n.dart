@@ -3597,6 +3597,61 @@ class L10n {
       args: [],
     );
   }
+
+  /// `Verify ExHentai via Web`
+  String get web_verify_ex {
+    return Intl.message(
+      'Verify ExHentai via Web',
+      name: 'web_verify_ex',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get a new igneous when ExHentai shows a blank page`
+  String get web_verify_ex_summary {
+    return Intl.message(
+      'Get a new igneous when ExHentai shows a blank page',
+      name: 'web_verify_ex_summary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complete the Cloudflare check if asked. This page closes automatically once ExHentai loads.`
+  String get web_verify_ex_tip {
+    return Intl.message(
+      'Complete the Cloudflare check if asked. This page closes automatically once ExHentai loads.',
+      name: 'web_verify_ex_tip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ExHentai igneous updated`
+  String get web_verify_ex_success {
+    return Intl.message(
+      'ExHentai igneous updated',
+      name: 'web_verify_ex_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `igneous=mystery: this account has no ExHentai access for now`
+  String get ex_igneous_mystery {
+    return Intl.message(
+      'igneous=mystery: this account has no ExHentai access for now',
+      name: 'ex_igneous_mystery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set igneous`
+  String get set_igneous {
+    return Intl.message('Set igneous', name: 'set_igneous', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<L10n> {
