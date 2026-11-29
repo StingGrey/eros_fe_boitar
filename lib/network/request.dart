@@ -854,13 +854,15 @@ Future<User?> userLogin(String username, String passwd) async {
 
   DioHttpClient dioHttpClient = DioHttpClient(dioConfig: globalDioConfig);
 
-  final FormData formData = FormData.fromMap({
+  // E-Hentai rejects multipart/form-data POSTs with 403; a plain map is sent
+  // with the client's default urlencoded content type.
+  final formData = <String, dynamic>{
     'UserName': username,
     'PassWord': passwd,
     'submit': 'Log me in',
     'temporary_https': 'off',
     'CookieDate': '365',
-  });
+  };
 
   DioHttpResponse httpResponse = await dioHttpClient.post(
     url,
