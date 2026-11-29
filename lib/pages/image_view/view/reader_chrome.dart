@@ -15,6 +15,7 @@ import 'package:get/get.dart';
 
 import '../common.dart';
 import '../controller/view_controller.dart';
+import 'upscale_status_indicator.dart';
 import 'view_widget.dart';
 import 'package:eros_fe/widget/eh_svg_icon.dart';
 
@@ -95,6 +96,27 @@ class ReaderNativeChrome extends StatelessWidget {
       barStyle: NativeBarStyle.dark,
       animateBars: true,
       actions: [
+        NativeNavigationAction(
+          id: 'reader.upscale',
+          title: Localizations.localeOf(context).languageCode == 'zh'
+              ? '超分状态'
+              : 'Enhancement',
+          symbol: 'sparkles',
+          onPressed: () {
+            final first = vState.currentItemIndex + 1;
+            showUpscaleStatusSheet(
+              context,
+              service: controller.upscaleService,
+              ids: [
+                controller.upscaleId(first),
+                if (vState.columnMode != ViewColumnMode.single &&
+                    first + 1 <= vState.fileCount)
+                  controller.upscaleId(first + 1),
+              ],
+              firstPage: first,
+            );
+          },
+        ),
         NativeNavigationAction(
           id: 'reader.share',
           title: l10n.share,
