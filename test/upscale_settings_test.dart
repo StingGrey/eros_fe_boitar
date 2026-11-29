@@ -16,6 +16,8 @@ class _Settings extends GetxService implements EhSettingService {
   @override final upscaleDenoise = 0.obs;
   @override final upscaleStrength = 100.obs;
   @override final upscaleCacheGB = 4.obs;
+  // boitar's list sections read the dark palette through EHTheme.
+  @override bool get isPureDarkTheme => false;
   @override dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 

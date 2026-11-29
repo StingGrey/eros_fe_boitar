@@ -192,7 +192,17 @@ class ViewExtController extends GetxController {
   StreamSubscription? _volumeKeyDownSubscription;
   StreamSubscription? _precacheSubscription;
   Worker? _upscaleSettingsWorker;
-  final UpscaleService upscaleService = Get.find();
+  /// Readers built without app init (widget tests, previews) read with
+  /// enhancement off instead of failing to resolve the service.
+  final bool _ownsUpscaleService = !Get.isRegistered<UpscaleService>();
+  late final UpscaleService upscaleService = _ownsUpscaleService
+      ? UpscaleService(
+          directory:
+              Directory('${Directory.systemTemp.path}/eros_fe_upscale_off'),
+          options: () => const UpscaleOptions(enabled: false),
+          supported: false,
+        )
+      : Get.find<UpscaleService>();
   String upscaleId(int ser) => '${vState.loadFrom.name}:${vState.gid}:$ser';
   double get upscalePhysicalHeight => Get.context == null
       ? 0
@@ -201,18 +211,24 @@ class ViewExtController extends GetxController {
 
   String? _lastPrecacheWindow;
 
-  /// Queues local upscaling for the visible pages plus the preload range, and
-  /// precaches gallery images for the same range (once per window/showKey).
+  /// Precaches gallery images for the visible pages plus the preload range
+  /// (once per window/showKey) and, where the device can upscale, queues local
+  /// upscaling for the same range.
   void enqueueUpscaleWindow() {
     if (isClosed) return;
+    final upscale = upscaleService.supported;
     final start = vState.currentItemIndex + 1;
     final visible = vState.columnMode == ViewColumnMode.single ? 1 : 2;
     final end = math.min(vState.fileCount,
         start + visible - 1 + _ehSettingService.preloadImage.value);
-    upscaleService
-        .enqueueWindow({for (var ser = start; ser <= end; ser++) upscaleId(ser)});
-    final window = '$start:$end:${vState.pageState?.galleryProvider?.showKey}';
-    if (vState.loadFrom == LoadFrom.gallery && window != _lastPrecacheWindow) {
+    if (upscale) {
+      upscaleService.enqueueWindow(
+          {for (var ser = start; ser <= end; ser++) upscaleId(ser)});
+    }
+    final window = vState.loadFrom == LoadFrom.gallery
+        ? '$start:$end:${vState.pageState?.galleryProvider?.showKey}'
+        : null;
+    if (window != null && window != _lastPrecacheWindow) {
       _lastPrecacheWindow = window;
       _precacheSubscription?.cancel();
       _precacheSubscription = GalleryPara.instance
@@ -226,12 +242,18 @@ class ViewExtController extends GetxController {
         if (image == null || isClosed) return;
         _galleryPageController?.uptImageBySer(
             ser: image.ser, imageCallback: (_) => image);
-        unawaited(_prepareUpscale(image.ser, readyImage: image));
+        if (upscale) unawaited(_prepareUpscale(image.ser, readyImage: image));
       });
     }
+    if (!upscale) return;
     for (var ser = start; ser <= end; ser++) {
       unawaited(_prepareUpscale(ser));
     }
+  }
+
+  /// Positions where boitar does not precache only move the upscale window.
+  void _moveUpscaleWindow() {
+    if (upscaleService.supported) enqueueUpscaleWindow();
   }
 
   Future<void> _prepareUpscale(int ser, {GalleryImage? readyImage}) async {
@@ -380,7 +402,7 @@ class ViewExtController extends GetxController {
       _ehSettingService.preloadImage,
     ], (_) {
       upscaleService.refreshSettings();
-      enqueueUpscaleWindow();
+      _moveUpscaleWindow();
       update([idSlidePage]);
     });
     enqueueUpscaleWindow();
@@ -421,6 +443,7 @@ class ViewExtController extends GetxController {
     _precacheSubscription?.cancel();
     _upscaleSettingsWorker?.dispose();
     upscaleService.enqueueWindow({});
+    if (_ownsUpscaleService) upscaleService.onClose();
 
     vState.speedTimer?.cancel();
     Get.find<GalleryCacheController>().saveAll();
@@ -1180,7 +1203,7 @@ class ViewExtController extends GetxController {
 
   void jumpToPage(int index) {
     vState.currentItemIndex = vState.pagination.clampImage(index);
-    enqueueUpscaleWindow();
+    _moveUpscaleWindow();
     if (vState.viewMode != ViewMode.topToBottom) {
       // pageControllerCallBack(() => pageController.jumpToPage(vState.pageIndex),
       //     () => extendedPageController.jumpToPage(vState.pageIndex));
@@ -1402,7 +1425,7 @@ class ViewExtController extends GetxController {
   }
 
   Future<void> onLoadCompleted(int ser) async {
-    enqueueUpscaleWindow();
+    _moveUpscaleWindow();
     vState.loadCompleMap[ser] = true;
     vState.recordPresentedPage();
     await Future.delayed(const Duration(milliseconds: 100));
@@ -1462,7 +1485,7 @@ class ViewExtController extends GetxController {
             return;
           }
           vState.currentItemIndex = vState.tempIndex;
-          enqueueUpscaleWindow();
+          _moveUpscaleWindow();
           vState.sliderValue = vState.currentItemIndex / 1.0;
           update([idViewTopBar, idViewPageSlider]);
           if (vState.syncThumbList) {
