@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F8617074F670C84C5995D56A /* Upscaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EF6015BFE77BB6AB804308 /* Upscaler.swift */; };
+		512863FE140997C3376C2485 /* UpscaleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15DE11FDFA3012CB8424319C /* UpscaleEngine.swift */; };
+		BD8380E393108279A6C4C2BD /* MetalFXUpscaleTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FC6E63D3E18B8877DD408E /* MetalFXUpscaleTile.swift */; };
+		065CEFE56302778BD94A94A8 /* RealCUGAN2x_conservative.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 559477B7FD06EDB1BE91EBA6 /* RealCUGAN2x_conservative.mlpackage */; };
+		4B07CEE6D1ED7B97A670F3F6 /* RealCUGAN2x_denoise1x.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = FEB820CB30E14AA043E550EF /* RealCUGAN2x_denoise1x.mlpackage */; };
+		9451856CBADD97CC544A0172 /* Waifu2xCUNet2x_scale.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 9C0F1344EC579F7F80B1F23B /* Waifu2xCUNet2x_scale.mlpackage */; };
+		184DF20213D27D745329C98A /* Waifu2xCUNet2x_noise1.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 2896A269D9592E46C3B530B1 /* Waifu2xCUNet2x_noise1.mlpackage */; };
+		ADEA8DB53F5A43C37155B1D1 /* RealESRGANAnime2x.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 28A668AD7B7C53E81E1D42C0 /* RealESRGANAnime2x.mlpackage */; };
 		FC2026101800000000000001 /* PhotoLibraryPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC2026101800000000000002 /* PhotoLibraryPlugin.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		252CCB6AC4FF211C0D125EEA /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2E484F12FF97E4360040832A /* Pods_Runner.framework */; };
@@ -53,6 +61,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		79EF6015BFE77BB6AB804308 /* Upscaler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Upscaler.swift; sourceTree = "<group>"; };
+		15DE11FDFA3012CB8424319C /* UpscaleEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UpscaleEngine.swift; sourceTree = "<group>"; };
+		43FC6E63D3E18B8877DD408E /* MetalFXUpscaleTile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MetalFXUpscaleTile.swift; sourceTree = "<group>"; };
+		559477B7FD06EDB1BE91EBA6 /* RealCUGAN2x_conservative.mlpackage */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.mlpackage; path = RealCUGAN2x_conservative.mlpackage; sourceTree = "<group>"; };
+		FEB820CB30E14AA043E550EF /* RealCUGAN2x_denoise1x.mlpackage */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.mlpackage; path = RealCUGAN2x_denoise1x.mlpackage; sourceTree = "<group>"; };
+		9C0F1344EC579F7F80B1F23B /* Waifu2xCUNet2x_scale.mlpackage */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.mlpackage; path = Waifu2xCUNet2x_scale.mlpackage; sourceTree = "<group>"; };
+		2896A269D9592E46C3B530B1 /* Waifu2xCUNet2x_noise1.mlpackage */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.mlpackage; path = Waifu2xCUNet2x_noise1.mlpackage; sourceTree = "<group>"; };
+		28A668AD7B7C53E81E1D42C0 /* RealESRGANAnime2x.mlpackage */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.mlpackage; path = RealESRGANAnime2x.mlpackage; sourceTree = "<group>"; };
 		FC2026101800000000000002 /* PhotoLibraryPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryPlugin.swift; sourceTree = "<group>"; };
 		0304BC467603E942949DC27D /* SharePlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharePlugin.swift; sourceTree = "<group>"; };
 		1119A10ACEC1E0F8ECE47BE0 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
@@ -121,6 +137,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		33353C7C6860357C2C99C974 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				559477B7FD06EDB1BE91EBA6 /* RealCUGAN2x_conservative.mlpackage */,
+				FEB820CB30E14AA043E550EF /* RealCUGAN2x_denoise1x.mlpackage */,
+				9C0F1344EC579F7F80B1F23B /* Waifu2xCUNet2x_scale.mlpackage */,
+				2896A269D9592E46C3B530B1 /* Waifu2xCUNet2x_noise1.mlpackage */,
+				28A668AD7B7C53E81E1D42C0 /* RealESRGANAnime2x.mlpackage */,
+			);
+			name = Models;
+			path = Models;
+			sourceTree = "<group>";
+		};
 		8E17D831CCF214C421795E99 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -179,6 +208,10 @@
 				D0A1D2E3F4A5B6C700000004 /* NativeNavigationShell.swift */,
 				D0A1D2E3F4A5B6C700000012 /* NativeSheetPlugin.swift */,
 				D0A1D2E3F4A5B6C700000014 /* BackgroundDownloadPlugin.swift */,
+				79EF6015BFE77BB6AB804308 /* Upscaler.swift */,
+				15DE11FDFA3012CB8424319C /* UpscaleEngine.swift */,
+				43FC6E63D3E18B8877DD408E /* MetalFXUpscaleTile.swift */,
+				33353C7C6860357C2C99C974 /* Models */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -413,6 +446,14 @@
 				D0A1D2E3F4A5B6C700000003 /* NativeNavigationShell.swift in Sources */,
 				D0A1D2E3F4A5B6C700000011 /* NativeSheetPlugin.swift in Sources */,
 				D0A1D2E3F4A5B6C700000013 /* BackgroundDownloadPlugin.swift in Sources */,
+				F8617074F670C84C5995D56A /* Upscaler.swift in Sources */,
+				512863FE140997C3376C2485 /* UpscaleEngine.swift in Sources */,
+				BD8380E393108279A6C4C2BD /* MetalFXUpscaleTile.swift in Sources */,
+				065CEFE56302778BD94A94A8 /* RealCUGAN2x_conservative.mlpackage in Sources */,
+				4B07CEE6D1ED7B97A670F3F6 /* RealCUGAN2x_denoise1x.mlpackage in Sources */,
+				9451856CBADD97CC544A0172 /* Waifu2xCUNet2x_scale.mlpackage in Sources */,
+				184DF20213D27D745329C98A /* Waifu2xCUNet2x_noise1.mlpackage in Sources */,
+				ADEA8DB53F5A43C37155B1D1 /* RealESRGANAnime2x.mlpackage in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

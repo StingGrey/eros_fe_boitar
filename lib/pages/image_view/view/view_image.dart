@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -12,6 +13,7 @@ import 'package:eros_fe/utils/logger.dart';
 import 'package:eros_fe/utils/utility.dart';
 import 'package:eros_fe/utils/vibrate.dart';
 import 'package:eros_fe/widget/image/extended_saf_image_privider.dart';
+import 'package:eros_fe/widget/image/upscale_image_provider.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +57,7 @@ class _ViewImageState extends State<ViewImage> with TickerProviderStateMixin {
   late DoubleClickAnimationListener _doubleClickAnimationListener;
 
   late AnimationController _fadeAnimationController;
+  StreamSubscription<String>? _upscaleChanges;
 
   final ValueNotifier<double>? _acceptanceScale =
       offlineAcceptanceEnabled &&
@@ -85,6 +88,11 @@ class _ViewImageState extends State<ViewImage> with TickerProviderStateMixin {
         'instance=$_acceptanceInstance',
       );
     }
+    _upscaleChanges = controller.upscaleService.changes.listen((id) {
+      if (mounted && id == controller.upscaleId(widget.imageSer)) {
+        setState(() {});
+      }
+    });
     _doubleClickAnimationController = AnimationController(
       duration: const Duration(milliseconds: 300),
       vsync: this,
@@ -123,6 +131,7 @@ class _ViewImageState extends State<ViewImage> with TickerProviderStateMixin {
         'instance=$_acceptanceInstance;scale=${acceptanceScale.value}',
       );
     }
+    _upscaleChanges?.cancel();
     _doubleClickAnimationController.dispose();
     _fadeAnimationController.dispose();
     _acceptanceScale?.dispose();
@@ -386,7 +395,13 @@ class _ViewImageState extends State<ViewImage> with TickerProviderStateMixin {
             loadStateChanged: loadStateChanged,
           )
         : ExtendedImage(
-            image: ExtendedFileImageProvider(File(path)),
+            image: UpscaleImageProvider(
+              original: ExtendedFileImageProvider(File(path)),
+              source: () async => File(path),
+              id: controller.upscaleId(widget.imageSer),
+              service: controller.upscaleService,
+              physicalHeight: controller.upscalePhysicalHeight,
+            ),
             fit: BoxFit.contain,
             clearMemoryCacheWhenDispose: true,
             filterQuality: FilterQuality.medium,
@@ -714,8 +729,8 @@ class _ViewImageState extends State<ViewImage> with TickerProviderStateMixin {
 
             logger.t('ImageExtProvider, imageUrl: ${imageData?.imageUrl}');
             Widget image = ImageExtProvider(
-              image: ExtendedResizeImage.resizeIfNeeded(
-                provider: ExtendedNetworkImageProvider(
+              image: UpscaleImageProvider(
+                original: ExtendedNetworkImageProvider(
                   imageData?.imageUrl ?? '',
                   timeLimit: const Duration(seconds: 5),
                   cache: true,
@@ -724,10 +739,13 @@ class _ViewImageState extends State<ViewImage> with TickerProviderStateMixin {
                   printError: true,
                   cacheKey: imageData?.cacheKey,
                 ),
-                // provider: getEhImageProvider(
-                //   imageData?.imageUrl ?? '',
-                //   ser: widget.imageSer,
-                // ),
+                source: () => getCachedImageFile(
+                  imageData?.imageUrl ?? '',
+                  cacheKey: imageData?.cacheKey,
+                ),
+                id: controller.upscaleId(widget.imageSer),
+                service: controller.upscaleService,
+                physicalHeight: controller.upscalePhysicalHeight,
               ),
               // image: getEhImageProvider(
               //   imageData?.imageUrl ?? '',

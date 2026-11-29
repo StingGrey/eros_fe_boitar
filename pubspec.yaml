@@ -12,6 +12,7 @@ dependencies:
   # Also required by the pinned macOS Flutter SDK; retain it in both SDK lock graphs.
   listen: 1.0.1
   liquid_glass_widgets: 1.16.1
+  crypto: ^3.0.7
   flutter:
     sdk: flutter
 
